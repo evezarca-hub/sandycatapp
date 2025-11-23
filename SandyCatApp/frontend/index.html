@@ -1,22 +1,69 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SandyCatApp 🐾</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicación Web Funcional</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Gestión de Usuarios</h1>
 
-  <form id="userForm">
-    <input type="text" id="nombre" placeholder="Nombre" required />
-    <input type="email" id="email" placeholder="Correo electrónico" required />
-    <button type="submit">Agregar Usuario</button>
-  </form>
+    <h1>Aplicación Web Funcional</h1>
 
-  <div id="usersList"></div>
+    <div class="container">
 
-  <script src="app.js"></script>
+        <div class="card">
+            <h2>Gestión de Usuarios</h2>
+
+            <form id="formUsuarios">
+                <input type="text" id="userName" placeholder="Nombre" required>
+                <input type="email" id="userEmail" placeholder="Correo" required>
+                <button type="submit">Crear Usuario</button>
+            </form>
+
+            <h3>Lista de Usuarios</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="usuariosTable">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Gestión de Productos</h2>
+
+            <form id="formProductos">
+                <input type="text" id="prodName" placeholder="Nombre del producto" required>
+                <input type="number" id="prodPrice" placeholder="Precio" required>
+                <button type="submit">Crear Producto</button>
+            </form>
+
+            <h3>Lista de Productos</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="productosTable">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="Usuario.js"></script>
+    <script src="Producto.js"></script>
+    <script src="services.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
+

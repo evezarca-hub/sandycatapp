@@ -21,24 +21,48 @@ const UsuarioSchema = new mongoose.Schema({
 const Usuario = mongoose.model('Usuario', UsuarioSchema);
 
 // 🧠 Rutas
-// Ruta principal
 app.get('/', (req, res) => {
   res.send('Servidor SandyCat funcionando 🐱');
 });
 
-// Ruta para agregar usuario
+// CRUD Usuarios
 app.post('/api/usuarios', async (req, res) => {
   try {
     const nuevoUsuario = new Usuario(req.body);
     await nuevoUsuario.save();
     res.status(201).json({ mensaje: 'Usuario agregado con éxito 😺' });
   } catch (error) {
-    console.error('❌ Error al guardar usuario:', error);
     res.status(500).json({ mensaje: 'Error al agregar usuario 😿' });
   }
 });
 
-// Iniciar servidor
+app.get('/api/usuarios', async (req, res) => {
+  try {
+    const usuarios = await Usuario.find();
+    res.json(usuarios);
+  } catch (error) {
+    res.status(500).json({ mensaje: 'Error al obtener usuarios 😿' });
+  }
+});
+
+app.delete('/api/usuarios/:id', async (req, res) => {
+  try {
+    await Usuario.findByIdAndDelete(req.params.id);
+    res.json({ mensaje: "Usuario eliminado 😺" });
+  } catch (error) {
+    res.status(500).json({ mensaje: "Error al eliminar usuario 😿" });
+  }
+});
+
+// 🆕 Rutas de servicios
+const serviciosRoutes = require('./routes/servicios');
+app.use('/api/servicios', serviciosRoutes);
+
+// 🆕 Rutas de productos
+const productosRoutes = require('./routes/productos');
+app.use('/api/productos', productosRoutes);
+
+// 🚀 Iniciar servidor
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`🚀 Servidor corriendo en el puerto ${PORT}`);
